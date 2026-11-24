@@ -7,7 +7,8 @@ resources:
       catalog: ${var.catalog}
       schema: ${resources.schemas.ingestion.name}
       serverless: true
-      root_path: ../src/bronze_pipeline
+      # root_path is on the pipeline's import path, so `trading_pipeline_e2e.bronze` is importable.
+      root_path: ../src
 
       configuration:
         catalog: ${var.catalog}
@@ -17,7 +18,3 @@ resources:
         - glob:
             include: ../src/bronze_pipeline/transformations/**
 
-      environment:
-        dependencies:
-          # Editable install of this project so `trading_pipeline_e2e.bronze` is importable.
-          - --editable ${workspace.file_path}
