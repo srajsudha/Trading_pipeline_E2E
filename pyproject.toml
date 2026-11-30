@@ -19,6 +19,7 @@ dev = [
     "databricks-dlt",
     "databricks-connect~=18.0.0",
     "ipykernel",
+    "pyyaml>=6.0.4",
 ]
 
 [project.scripts]

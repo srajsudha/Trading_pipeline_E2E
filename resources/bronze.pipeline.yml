@@ -1,0 +1,20 @@
+# Bronze layer: Auto Loader from the landing volume into streaming tables (Lakeflow Declarative Pipeline).
+
+resources:
+  pipelines:
+    bronze_pipeline:
+      name: bronze_trading212
+      catalog: ${var.catalog}
+      schema: ${resources.schemas.ingestion.name}
+      serverless: true
+      # root_path is on the pipeline's import path, so `trading_pipeline_e2e.bronze` is importable.
+      root_path: ../src
+
+      configuration:
+        catalog: ${var.catalog}
+        ingestion_schema: ${resources.schemas.ingestion.name}
+
+      libraries:
+        - glob:
+            include: ../src/bronze_pipeline/transformations/**
+
