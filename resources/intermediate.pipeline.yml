@@ -1,0 +1,19 @@
+# Intermediate layer: cleanse, flatten and deduplicate the bronze streaming tables (Lakeflow Declarative Pipeline).
+
+resources:
+  pipelines:
+    intermediate_pipeline:
+      name: intermediate_trading212
+      catalog: ${var.catalog}
+      schema: ${resources.schemas.intermediate.name}
+      serverless: true
+      # root_path is on the pipeline's import path, so `trading_pipeline_e2e.intermediate` is importable.
+      root_path: ../src
+
+      configuration:
+        catalog: ${var.catalog}
+        ingestion_schema: ${resources.schemas.ingestion.name}
+
+      libraries:
+        - glob:
+            include: ../src/intermediate_pipeline/transformations/**
